@@ -18,6 +18,17 @@ const routes = [
     component: () => import('@/webclient/views/Engine.vue'),
     meta: { requiresAuth: true },
   },
+  {
+    // Deep link `/webclient/#/<peer id>` (what _admin's "Web Client" button
+    // builds, see utils/webclient.js). Same Engine page as `/`: the hash is
+    // left untouched, so the Flutter engine, which reads location.hash
+    // itself, still sees the peer id. `/login` is a static route and
+    // outranks this dynamic one.
+    path: '/:id',
+    name: 'WebclientEnginePeer',
+    component: () => import('@/webclient/views/Engine.vue'),
+    meta: { requiresAuth: true },
+  },
 ]
 
 export const router = createRouter({
@@ -53,7 +64,9 @@ router.beforeEach(async (to, from, next) => {
         return
       }
     }
-    next({ name: 'WebclientLogin' })
+    // Keep where the visitor was headed (e.g. a `#/<id>` deep link) so
+    // Login.vue can send them back there instead of always to `/`.
+    next({ name: 'WebclientLogin', query: to.fullPath !== '/' ? { redirect: to.fullPath } : {} })
   } else {
     next()
   }
