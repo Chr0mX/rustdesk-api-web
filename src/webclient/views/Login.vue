@@ -23,11 +23,12 @@
 
 <script setup>
   import { reactive, ref } from 'vue'
-  import { useRouter } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
   import { login } from '@/webclient/api/user'
   import { useWebclientUserStore } from '@/webclient/store/user'
 
   const router = useRouter()
+  const route = useRoute()
   const userStore = useWebclientUserStore()
 
   const formRef = ref(null)
@@ -68,7 +69,13 @@
       return
     }
     userStore.setUser(res)
-    await router.push({ name: 'WebclientEngine' })
+    // Only same-app paths: a bare "/x" is fine, "//host" or "http://..." is not.
+    const redirect = route.query.redirect
+    if (typeof redirect === 'string' && /^\/(?!\/)/.test(redirect) && !redirect.startsWith('/login')) {
+      await router.push(redirect)
+    } else {
+      await router.push({ name: 'WebclientEngine' })
+    }
   }
 </script>
 
