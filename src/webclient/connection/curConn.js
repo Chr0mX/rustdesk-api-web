@@ -531,6 +531,11 @@ export default class CurConn {
       msg.disable_clipboard = yes
       n += 1
     }
+    // Always sent, as the legacy bundle did: a login without it makes the
+    // peer treat this session as VP9-only (its update_codec_on_login), so
+    // neither "Auto" nor a saved codec choice could use anything else.
+    msg.supported_decoding = this.getSupportedDecoding()
+    n += 1
     return n > 0 ? msg : undefined
   }
 
@@ -810,6 +815,11 @@ export default class CurConn {
   }
 
   getOption (name) {
+    // A peer with no codec choice of its own follows Settings -> Default Codec,
+    // which bridge.js stores under its "option:user:default:" prefix.
+    if (name === 'codec-preference' && !this._options[name]) {
+      return localStorage.getItem('option:user:default:codec-preference') || undefined
+    }
     return this._options[name]
   }
 
