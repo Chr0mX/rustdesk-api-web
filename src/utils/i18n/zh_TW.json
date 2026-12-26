@@ -547,5 +547,47 @@
   },
   "Remark": {
     "One": "備註"
+  },
+  "Security": {
+    "One": "安全"
+  },
+  "SecurityTip": {
+    "One": "這些設定決定記錄和封鎖哪個位址。儲存後立即生效。"
+  },
+  "TrustedProxy": {
+    "One": "受信任的代理位址"
+  },
+  "TrustedProxyTip": {
+    "One": "反向代理的 IP 位址或 CIDR，以逗號分隔。沒有代理請留空。"
+  },
+  "ClientIpHeader": {
+    "One": "訪客位址來源"
+  },
+  "ClientIpHeaderStandard": {
+    "One": "反向代理 (X-Forwarded-For)"
+  },
+  "ClientIpHeaderCloudflare": {
+    "One": "Cloudflare (CF-Connecting-IP)"
+  },
+  "ClientIpHeaderTip": {
+    "One": "僅當網站經過 Cloudflare 代理時選擇 Cloudflare。"
+  },
+  "BanThreshold": {
+    "One": "登入失敗後封鎖"
+  },
+  "BanThresholdTip": {
+    "One": "0 表示不封鎖。統計 10 分鐘內的失敗次數，封鎖 30 分鐘。"
+  },
+  "RequestSeenTitle": {
+    "One": "伺服器看到的本次請求"
+  },
+  "VisitorIp": {
+    "One": "訪客位址"
+  },
+  "VisitorIpTip": {
+    "One": "應為您自己的位址，而不是代理或 Cloudflare 的位址。儲存後更新。"
+  },
+  "ConnectionIp": {
+    "One": "連線來自"
   }
 }

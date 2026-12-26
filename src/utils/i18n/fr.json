@@ -534,5 +534,47 @@
   },
   "Remark": {
     "One": "Remarque"
+  },
+  "Security": {
+    "One": "Sécurité"
+  },
+  "SecurityTip": {
+    "One": "Ces réglages déterminent quelle adresse est journalisée et bannie. Les changements sont immédiats."
+  },
+  "TrustedProxy": {
+    "One": "Adresse du proxy de confiance"
+  },
+  "TrustedProxyTip": {
+    "One": "Votre proxy inverse : adresses IP ou CIDR séparées par des virgules. Laissez vide sans proxy."
+  },
+  "ClientIpHeader": {
+    "One": "Adresse du visiteur depuis"
+  },
+  "ClientIpHeaderStandard": {
+    "One": "Proxy inverse (X-Forwarded-For)"
+  },
+  "ClientIpHeaderCloudflare": {
+    "One": "Cloudflare (CF-Connecting-IP)"
+  },
+  "ClientIpHeaderTip": {
+    "One": "Choisissez Cloudflare seulement si le site passe par le proxy Cloudflare."
+  },
+  "BanThreshold": {
+    "One": "Bannir après des échecs de connexion"
+  },
+  "BanThresholdTip": {
+    "One": "0 désactive le bannissement. Les échecs sont comptés sur 10 minutes ; le bannissement dure 30 minutes."
+  },
+  "RequestSeenTitle": {
+    "One": "Ce que le serveur voit pour cette requête"
+  },
+  "VisitorIp": {
+    "One": "Adresse du visiteur"
+  },
+  "VisitorIpTip": {
+    "One": "Ce doit être votre propre adresse, pas celle du proxy ni de Cloudflare. Mise à jour après enregistrement."
+  },
+  "ConnectionIp": {
+    "One": "Connexion depuis"
   }
 }

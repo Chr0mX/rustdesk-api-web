@@ -90,3 +90,20 @@ export function webclientBridge () {
     skipAuthReload: true,
   })
 }
+
+// security returns the reverse-proxy and login-ban settings, plus the addresses
+// the server sees for this request.
+export function security () {
+  return request({
+    url: '/config/security',
+    method: 'get',
+  })
+}
+
+export function updateSecurityConfig (data) {
+  return request({
+    url: '/config/security',
+    method: 'post',
+    data,
+  })
+}

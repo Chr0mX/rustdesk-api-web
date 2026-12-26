@@ -534,6 +534,47 @@
   },
   "Remark": {
     "One": "Примечание"
+  },
+  "Security": {
+    "One": "Безопасность"
+  },
+  "SecurityTip": {
+    "One": "Эти настройки определяют, какой адрес записывается в журнал и блокируется. Изменения применяются сразу."
+  },
+  "TrustedProxy": {
+    "One": "Адрес доверенного прокси"
+  },
+  "TrustedProxyTip": {
+    "One": "Ваш обратный прокси: IP-адреса или CIDR через запятую. Оставьте пустым, если прокси нет."
+  },
+  "ClientIpHeader": {
+    "One": "Адрес посетителя из"
+  },
+  "ClientIpHeaderStandard": {
+    "One": "Обратный прокси (X-Forwarded-For)"
+  },
+  "ClientIpHeaderCloudflare": {
+    "One": "Cloudflare (CF-Connecting-IP)"
+  },
+  "ClientIpHeaderTip": {
+    "One": "Выбирайте Cloudflare, только если сайт проксируется через Cloudflare."
+  },
+  "BanThreshold": {
+    "One": "Блокировать после неудачных входов"
+  },
+  "BanThresholdTip": {
+    "One": "0 отключает блокировку. Неудачи считаются за 10 минут; блокировка длится 30 минут."
+  },
+  "RequestSeenTitle": {
+    "One": "Что сервер видит в этом запросе"
+  },
+  "VisitorIp": {
+    "One": "Адрес посетителя"
+  },
+  "VisitorIpTip": {
+    "One": "Это должен быть ваш адрес, а не прокси или Cloudflare. Обновляется после сохранения."
+  },
+  "ConnectionIp": {
+    "One": "Подключение с"
   }
 }
-

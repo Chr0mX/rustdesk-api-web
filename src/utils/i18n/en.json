@@ -678,5 +678,47 @@
   },
   "SaveSuccess": {
     "One": "Saved successfully."
+  },
+  "Security": {
+    "One": "Security"
+  },
+  "SecurityTip": {
+    "One": "These settings decide whose address is logged and banned. Changes apply immediately."
+  },
+  "TrustedProxy": {
+    "One": "Trusted proxy address"
+  },
+  "TrustedProxyTip": {
+    "One": "Your reverse proxy: IP addresses or CIDRs, separated by commas. Leave blank if there is no proxy."
+  },
+  "ClientIpHeader": {
+    "One": "Visitor address from"
+  },
+  "ClientIpHeaderStandard": {
+    "One": "Reverse proxy (X-Forwarded-For)"
+  },
+  "ClientIpHeaderCloudflare": {
+    "One": "Cloudflare (CF-Connecting-IP)"
+  },
+  "ClientIpHeaderTip": {
+    "One": "Choose Cloudflare only if the site is proxied by Cloudflare."
+  },
+  "BanThreshold": {
+    "One": "Ban after failed logins"
+  },
+  "BanThresholdTip": {
+    "One": "0 turns banning off. Failures are counted over 10 minutes; a ban lasts 30 minutes."
+  },
+  "RequestSeenTitle": {
+    "One": "What the server sees for this request"
+  },
+  "VisitorIp": {
+    "One": "Visitor address"
+  },
+  "VisitorIpTip": {
+    "One": "This should be your own address, not your proxy or Cloudflare. It updates after you save."
+  },
+  "ConnectionIp": {
+    "One": "Connected from"
   }
 }

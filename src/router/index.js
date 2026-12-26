@@ -230,6 +230,12 @@ export const asyncRoutes = [
         component: () => import('@/views/settings/webclient.vue'),
       },
       {
+        path: 'security',
+        name: 'SettingsSecurity',
+        meta: { title: 'Security', icon: 'Lock' /*keepAlive: true*/ },
+        component: () => import('@/views/settings/security.vue'),
+      },
+      {
         path: 'license',
         name: 'SettingsLicense',
         meta: { title: 'License', icon: 'Document' /*keepAlive: true*/ },

@@ -580,5 +580,47 @@
   },
   "ComingSoon": {
     "One": "该页面即将上线。"
+  },
+  "Security": {
+    "One": "安全"
+  },
+  "SecurityTip": {
+    "One": "这些设置决定记录和封禁哪个地址。保存后立即生效。"
+  },
+  "TrustedProxy": {
+    "One": "受信任的代理地址"
+  },
+  "TrustedProxyTip": {
+    "One": "反向代理的 IP 地址或 CIDR，用逗号分隔。没有代理请留空。"
+  },
+  "ClientIpHeader": {
+    "One": "访客地址来源"
+  },
+  "ClientIpHeaderStandard": {
+    "One": "反向代理 (X-Forwarded-For)"
+  },
+  "ClientIpHeaderCloudflare": {
+    "One": "Cloudflare (CF-Connecting-IP)"
+  },
+  "ClientIpHeaderTip": {
+    "One": "仅当网站经过 Cloudflare 代理时选择 Cloudflare。"
+  },
+  "BanThreshold": {
+    "One": "登录失败后封禁"
+  },
+  "BanThresholdTip": {
+    "One": "0 表示不封禁。统计 10 分钟内的失败次数，封禁 30 分钟。"
+  },
+  "RequestSeenTitle": {
+    "One": "服务器看到的本次请求"
+  },
+  "VisitorIp": {
+    "One": "访客地址"
+  },
+  "VisitorIpTip": {
+    "One": "应当是您自己的地址，而不是代理或 Cloudflare 的地址。保存后更新。"
+  },
+  "ConnectionIp": {
+    "One": "连接来自"
   }
 }

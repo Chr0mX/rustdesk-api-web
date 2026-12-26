@@ -531,5 +531,47 @@
   },
   "Remark": {
     "One": "Remark"
+  },
+  "Security": {
+    "One": "Seguridad"
+  },
+  "SecurityTip": {
+    "One": "Estos ajustes deciden qué dirección se registra y se bloquea. Los cambios se aplican de inmediato."
+  },
+  "TrustedProxy": {
+    "One": "Dirección del proxy de confianza"
+  },
+  "TrustedProxyTip": {
+    "One": "Su proxy inverso: direcciones IP o CIDR separadas por comas. Déjelo vacío si no hay proxy."
+  },
+  "ClientIpHeader": {
+    "One": "Dirección del visitante desde"
+  },
+  "ClientIpHeaderStandard": {
+    "One": "Proxy inverso (X-Forwarded-For)"
+  },
+  "ClientIpHeaderCloudflare": {
+    "One": "Cloudflare (CF-Connecting-IP)"
+  },
+  "ClientIpHeaderTip": {
+    "One": "Elija Cloudflare solo si el sitio pasa por el proxy de Cloudflare."
+  },
+  "BanThreshold": {
+    "One": "Bloquear tras inicios fallidos"
+  },
+  "BanThresholdTip": {
+    "One": "0 desactiva el bloqueo. Los fallos se cuentan en 10 minutos; el bloqueo dura 30 minutos."
+  },
+  "RequestSeenTitle": {
+    "One": "Lo que ve el servidor en esta solicitud"
+  },
+  "VisitorIp": {
+    "One": "Dirección del visitante"
+  },
+  "VisitorIpTip": {
+    "One": "Debe ser su propia dirección, no la del proxy ni la de Cloudflare. Se actualiza al guardar."
+  },
+  "ConnectionIp": {
+    "One": "Conectado desde"
   }
 }
