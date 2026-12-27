@@ -576,5 +576,8 @@
   },
   "ConnectionIp": {
     "One": "Connexion depuis"
+  },
+  "PrivateKeyHiddenTip": {
+    "One": "Conservée sur le serveur et jamais affichée ici. Les sauvegardes du serveur la contiennent."
   }
 }

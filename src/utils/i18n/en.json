@@ -720,5 +720,8 @@
   },
   "ConnectionIp": {
     "One": "Connected from"
+  },
+  "PrivateKeyHiddenTip": {
+    "One": "Kept on the server and never shown here. Server backups include it."
   }
 }

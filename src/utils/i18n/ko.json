@@ -559,5 +559,8 @@
   },
   "ConnectionIp": {
     "One": "접속 출처"
+  },
+  "PrivateKeyHiddenTip": {
+    "One": "서버에만 보관되며 여기에는 표시되지 않습니다. 서버 백업에 포함됩니다."
   }
 }

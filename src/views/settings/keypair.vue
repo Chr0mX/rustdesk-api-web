@@ -3,18 +3,7 @@
     <el-card shadow="hover">
       <el-form label-width="140px" label-position="left">
         <el-form-item :label="T('PrivateKey')">
-          <el-input
-              readonly
-              type="password"
-              show-password
-              v-model="cardForm.pri_key"
-          >
-            <template #suffix>
-              <el-icon class="key-action-icon" @click="handleClipboard(cardForm.pri_key, $event)">
-                <CopyDocument/>
-              </el-icon>
-            </template>
-          </el-input>
+          <div class="field-hint">{{ T('PrivateKeyHiddenTip') }}</div>
         </el-form-item>
 
         <el-form-item :label="T('PublicKey')">
@@ -67,14 +56,12 @@
   const isLoading = ref(true)
 
   const cardForm = reactive({
-    pri_key: '',
     pub_key: '',
   })
 
   const fetchKey = async () => {
     const res = await getSkKey().catch(_ => false)
     if (res) {
-      cardForm.pri_key = res.data.pri_key
       cardForm.pub_key = res.data.pub_key
     }
     isLoading.value = false
@@ -94,7 +81,6 @@
     if (modalOption.value === 'reset') {
       const res = await resetSkKey().catch(_ => false)
       if (res) {
-        cardForm.pri_key = res.data.pri_key
         cardForm.pub_key = res.data.pub_key
         ElMessage.success(T('KeyUpdatedTip'))
         editModalVisible.value = false
@@ -113,6 +99,11 @@
 
 <style scoped lang="scss">
 .keypair-page {
+  .field-hint {
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+  }
+
   .key-action-icon {
     cursor: pointer;
     margin-left: 6px;

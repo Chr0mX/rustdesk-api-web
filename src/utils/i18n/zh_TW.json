@@ -589,5 +589,8 @@
   },
   "ConnectionIp": {
     "One": "連線來自"
+  },
+  "PrivateKeyHiddenTip": {
+    "One": "僅保存在伺服器上，此處從不顯示。伺服器備份中包含它。"
   }
 }

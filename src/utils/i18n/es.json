@@ -573,5 +573,8 @@
   },
   "ConnectionIp": {
     "One": "Conectado desde"
+  },
+  "PrivateKeyHiddenTip": {
+    "One": "Se guarda en el servidor y nunca se muestra aquí. Las copias de seguridad del servidor la incluyen."
   }
 }

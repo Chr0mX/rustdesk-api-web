@@ -18,6 +18,7 @@ export function updateSkKey (priKey) {
   return request({
     url: '/keypair',
     method: 'put',
-    data: priKey,
+    // The server reads a JSON string; a bare string would be sent as it is.
+    data: JSON.stringify(priKey),
   })
 }
