@@ -5,6 +5,12 @@
       <el-checkbox-group v-model="form.events" class="events">
         <el-checkbox v-for="e in events" :key="e" :value="e">{{ T('Event_' + e) }}</el-checkbox>
       </el-checkbox-group>
+      <el-form label-width="220px" label-position="left" class="repeat">
+        <el-form-item :label="T('ConnectionRepeat')">
+          <el-input-number v-model="form.connection_repeat_minutes" :min="0" :max="1440" :precision="0"/>
+          <div class="field-hint">{{ T('ConnectionRepeatTip') }}</div>
+        </el-form-item>
+      </el-form>
     </el-card>
 
     <el-card shadow="hover">
@@ -62,7 +68,7 @@
   const types = ref([])
   const typeNames = { discord: 'Discord', slack: 'Slack', telegram: 'Telegram', ntfy: 'ntfy', generic: 'Webhook (JSON)' }
   const emptyEmail = { enabled: false, host: '', port: 587, username: '', password: '', from: '', to: '' }
-  const form = reactive({ events: [], email: { ...emptyEmail }, webhooks: [] })
+  const form = reactive({ events: [], email: { ...emptyEmail }, webhooks: [], connection_repeat_minutes: 0 })
 
   const load = async () => {
     const res = await getAlerts().catch(_ => false)
@@ -74,6 +80,7 @@
       form.events = s.events || []
       form.email = { ...emptyEmail, ...s.email, port: s.email.port || 587 }
       form.webhooks = s.webhooks || []
+      form.connection_repeat_minutes = s.connection_repeat_minutes || 0
     }
     isLoading.value = false
   }
@@ -105,6 +112,15 @@
 <style scoped lang="scss">
 .alerts-page .el-card {
   margin-bottom: 16px;
+}
+.repeat {
+  margin-top: 16px;
+}
+.field-hint {
+  width: 100%;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--el-text-color-secondary);
 }
 .events {
   display: flex;

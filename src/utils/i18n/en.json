@@ -1074,5 +1074,11 @@
   },
   "InstallerShortTip": {
     "One": "This short name sets only the server and key. Add the API address in the app afterwards."
+  },
+  "ConnectionRepeat": {
+    "One": "Repeat connections (minutes)"
+  },
+  "ConnectionRepeatTip": {
+    "One": "No new alert for the same person, device, session type and address within this time. 0 alerts every time."
   }
 }
