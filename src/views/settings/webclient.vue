@@ -72,27 +72,6 @@
     </el-card>
 
     <el-card shadow="hover" style="margin-top: 16px;">
-      <template #header>{{ T('WebclientLegacyTitle') }}</template>
-      <el-alert type="info" :closable="false" show-icon style="margin-bottom: 16px;">
-        <template #title>{{ T('WebclientLegacyTip') }}</template>
-      </el-alert>
-      <el-form label-width="180px" label-position="left">
-        <el-form-item :label="T('WebclientLegacyEnabled')">
-          <el-switch v-model="legacyForm.webclient_legacy_enabled"/>
-        </el-form-item>
-        <el-form-item :label="T('WebclientLegacyPath')">
-          <el-input v-model="legacyForm.webclient_legacy_path" placeholder="webclient-legacy">
-            <template #prepend>/</template>
-          </el-input>
-          <div class="effective-value-hint">{{ T('WebclientLegacyPathTip') }}</div>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handleLegacySubmit">{{ T('Save') }}</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
-
-    <el-card shadow="hover" style="margin-top: 16px;">
       <template #header>{{ T('RootRedirectTitle') }}</template>
       <el-alert type="info" :closable="false" show-icon style="margin-bottom: 16px;">
         <template #title>{{ T('RootRedirectTip') }}</template>
@@ -123,7 +102,7 @@
   import { computed, onMounted, reactive, ref } from 'vue'
   import { ElMessage } from 'element-plus'
   import { T } from '@/utils/i18n'
-  import { server as getServerConfig, app as getAppConfig, updateWebclientConfig, updateWebclientLegacyConfig, updateRootRedirectConfig } from '@/api/config'
+  import { server as getServerConfig, app as getAppConfig, updateWebclientConfig, updateRootRedirectConfig } from '@/api/config'
 
   const isLoading = ref(true)
 
@@ -137,10 +116,6 @@
     webclient_relay_server: '',
     webclient_api_server: '',
     webclient_relay_from_api_server: false,
-  })
-  const legacyForm = reactive({
-    webclient_legacy_enabled: true,
-    webclient_legacy_path: '',
   })
   // mode mirrors App.RootRedirect's own value semantics (see
   // rustdesk-api's config/config.go): blank/"admin" -> admin, "webclient"
@@ -190,11 +165,9 @@
     }
     isLoading.value = false
   }
-  const fetchLegacyConfig = async () => {
+  const fetchAppConfig = async () => {
     const res = await getAppConfig().catch(_ => false)
     if (res) {
-      legacyForm.webclient_legacy_enabled = res.data.webclient_legacy_enabled
-      legacyForm.webclient_legacy_path = res.data.webclient_legacy_path
       const rootRedirect = res.data.root_redirect
       if (!rootRedirect || rootRedirect === 'admin') {
         rootRedirectForm.mode = 'admin'
@@ -210,7 +183,7 @@
   }
   onMounted(() => {
     fetchConfig()
-    fetchLegacyConfig()
+    fetchAppConfig()
   })
 
   const handleSubmit = async () => {
@@ -218,14 +191,6 @@
     if (res) {
       ElMessage.success(T('SaveSuccess'))
       await fetchConfig()
-    }
-  }
-
-  const handleLegacySubmit = async () => {
-    const res = await updateWebclientLegacyConfig({ ...legacyForm }).catch(_ => false)
-    if (res) {
-      ElMessage.success(T('SaveSuccess'))
-      await fetchLegacyConfig()
     }
   }
 
@@ -238,7 +203,7 @@
     const res = await updateRootRedirectConfig({ root_redirect: target }).catch(_ => false)
     if (res) {
       ElMessage.success(T('SaveSuccess'))
-      await fetchLegacyConfig()
+      await fetchAppConfig()
     }
   }
 </script>

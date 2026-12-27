@@ -32,18 +32,6 @@ export function updateWebclientConfig (data) {
   })
 }
 
-// updateWebclientLegacyConfig toggles the legacy (compiled-bundle) webclient
-// on/off at its own URL slug, and lets the admin change that slug. Enabled
-// takes effect immediately; changing the path itself needs a server
-// restart (it's a route registration, not a live-read setting).
-export function updateWebclientLegacyConfig (data) {
-  return request({
-    url: '/config/webclient-legacy',
-    method: 'post',
-    data,
-  })
-}
-
 // updateRootRedirectConfig sets where "/" sends visitors - blank/"admin"
 // keeps the default (/_admin/), "webclient" points at /webclient/
 // instead, anything else is used verbatim (an absolute path or a full
