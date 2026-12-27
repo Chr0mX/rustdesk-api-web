@@ -33,12 +33,21 @@ export function b64_to_utf8 (str) {
   return decodeURIComponent(escape(window.atob(str)))
 }
 
+// Much of this text comes from devices. A cell starting with = + - @ would be
+// run as a formula by a spreadsheet, so it gets a leading quote mark.
+function csvCell (value) {
+  let s = value === null || value === undefined ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value)
+  if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) {
+    s = "'" + s
+  }
+  return `"${s.replaceAll('"', '""')}"`
+}
+
 export function jsonToCsv (data) {
-  let csv = ''
-  let keys = Object.keys(data[0])
-  csv += keys.join(',') + '\n'
+  const keys = Object.keys(data[0] || {})
+  let csv = keys.join(',') + '\n'
   data.forEach(row => {
-    csv += keys.map(key => `"${row[key].toString().replaceAll('"', '""')}"`).join(',') + '\n'
+    csv += keys.map(key => csvCell(row[key])).join(',') + '\n'
   })
   return new Blob([csv], { type: 'text/csv' })
 }

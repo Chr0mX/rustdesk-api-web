@@ -789,5 +789,290 @@
   },
   "UnknownClient": {
     "One": "Unknown"
+  },
+  "Overview": {
+    "One": "Overview"
+  },
+  "DevicesOnline": {
+    "One": "Devices online"
+  },
+  "LiveSessions": {
+    "One": "Live sessions"
+  },
+  "FailedSignIns24h": {
+    "One": "Failed sign-ins, 24 h"
+  },
+  "Alarms24h": {
+    "One": "Alarms, 24 h"
+  },
+  "Users": {
+    "One": "Users"
+  },
+  "AddDevice": {
+    "One": "Add a device"
+  },
+  "AddDeviceTip": {
+    "One": "Phone: scan the code in the RustDesk app. Computer: paste the config string under Settings > Network > Import server config. New Windows install: rename the installer to the name below."
+  },
+  "ConfigString": {
+    "One": "Config string"
+  },
+  "InstallerName": {
+    "One": "Installer file name"
+  },
+  "RecentSignIns": {
+    "One": "Recent sign-ins"
+  },
+  "RecentAlarms": {
+    "One": "Recent alarms"
+  },
+  "Versions": {
+    "One": "Device versions"
+  },
+  "ConsoleVersion": {
+    "One": "Console version"
+  },
+  "AlarmLog": {
+    "One": "Alarm Log"
+  },
+  "Source": {
+    "One": "Source"
+  },
+  "FromDevices": {
+    "One": "From devices"
+  },
+  "FromConsole": {
+    "One": "From this console"
+  },
+  "Details": {
+    "One": "Details"
+  },
+  "Alarm_ip_blocked": {
+    "One": "Blocked: address not allowed"
+  },
+  "Alarm_id_blocked": {
+    "One": "Blocked: ID not allowed"
+  },
+  "Alarm_thirty_attempts": {
+    "One": "Over 30 wrong passwords"
+  },
+  "Alarm_six_attempts": {
+    "One": "6 wrong passwords in a minute"
+  },
+  "Alarm_ipv6_attempts": {
+    "One": "Too many tries from one network"
+  },
+  "Alarm_terminal_backoff": {
+    "One": "Terminal sign-in slowed down"
+  },
+  "Alarm_terminal_concurrency": {
+    "One": "Too many terminal sign-ins"
+  },
+  "Alarm_session_scope": {
+    "One": "Action outside the session’s permission"
+  },
+  "Alarm_login_failed": {
+    "One": "Failed console sign-in"
+  },
+  "Alarm_login_banned": {
+    "One": "Address banned"
+  },
+  "Disconnect": {
+    "One": "Disconnect"
+  },
+  "DisconnectSent": {
+    "One": "The device will close the session within a few seconds."
+  },
+  "DevicePolicy": {
+    "One": "Device Policy"
+  },
+  "PolicyTip": {
+    "One": "Sent to every device at its next check-in. The app applies these itself, so they keep your own devices consistent but do not restrain someone who controls a device."
+  },
+  "PolicyUnmanaged": {
+    "One": "Leave to the device"
+  },
+  "PolicyConfirm": {
+    "One": "Apply these settings to every device? A wrong combination can stop you connecting remotely."
+  },
+  "Policy_approve-mode": {
+    "One": "How connections are accepted"
+  },
+  "Policy_verification-method": {
+    "One": "Which password works"
+  },
+  "Policy_enable-keyboard": {
+    "One": "Keyboard and mouse"
+  },
+  "Policy_enable-clipboard": {
+    "One": "Clipboard"
+  },
+  "Policy_enable-file-transfer": {
+    "One": "File transfer"
+  },
+  "Policy_enable-audio": {
+    "One": "Audio"
+  },
+  "Policy_enable-camera": {
+    "One": "Camera"
+  },
+  "Policy_enable-terminal": {
+    "One": "Terminal"
+  },
+  "Policy_enable-tunnel": {
+    "One": "TCP tunnel"
+  },
+  "Policy_enable-remote-printer": {
+    "One": "Remote printing"
+  },
+  "Policy_enable-remote-restart": {
+    "One": "Remote restart"
+  },
+  "Policy_enable-record-session": {
+    "One": "Session recording"
+  },
+  "Policy_enable-block-input": {
+    "One": "Blocking local input"
+  },
+  "Policy_allow-remote-config-modification": {
+    "One": "Change settings remotely"
+  },
+  "Policy_direct-server": {
+    "One": "Direct IP access"
+  },
+  "Policy_enable-lan-discovery": {
+    "One": "LAN discovery"
+  },
+  "Policy_allow-auto-disconnect": {
+    "One": "Close idle sessions"
+  },
+  "Policy_auto-disconnect-timeout": {
+    "One": "Idle minutes before closing (0 = leave)"
+  },
+  "PolicyValue_Y": {
+    "One": "Allow"
+  },
+  "PolicyValue_N": {
+    "One": "Block"
+  },
+  "PolicyValue_password": {
+    "One": "Password only"
+  },
+  "PolicyValue_click": {
+    "One": "Click to accept only"
+  },
+  "PolicyValue_use-temporary-password": {
+    "One": "One-time password only"
+  },
+  "PolicyValue_use-permanent-password": {
+    "One": "Permanent password only"
+  },
+  "PolicyValue_use-both-passwords": {
+    "One": "Either password"
+  },
+  "Alerts": {
+    "One": "Alerts"
+  },
+  "AlertEvents": {
+    "One": "Alert me about"
+  },
+  "Event_device_alarm": {
+    "One": "A device reporting a blocked connection"
+  },
+  "Event_login_failed": {
+    "One": "A failed console sign-in"
+  },
+  "Event_login_banned": {
+    "One": "An address being banned"
+  },
+  "Event_new_signin": {
+    "One": "A new sign-in"
+  },
+  "Event_new_device": {
+    "One": "A new device registering"
+  },
+  "Event_security_change": {
+    "One": "Password, two-factor or API token changes"
+  },
+  "Event_connection_started": {
+    "One": "Someone connecting to a device"
+  },
+  "Email": {
+    "One": "Email"
+  },
+  "Enabled": {
+    "One": "Enabled"
+  },
+  "SmtpServer": {
+    "One": "SMTP server"
+  },
+  "Port": {
+    "One": "Port"
+  },
+  "LeaveToKeep": {
+    "One": "Saved. Leave blank to keep it."
+  },
+  "Sender": {
+    "One": "From"
+  },
+  "Recipient": {
+    "One": "To"
+  },
+  "Webhooks": {
+    "One": "Webhooks"
+  },
+  "BotToken": {
+    "One": "Bot token"
+  },
+  "ChatId": {
+    "One": "Chat ID"
+  },
+  "WebhookUrl": {
+    "One": "Webhook address"
+  },
+  "AddWebhook": {
+    "One": "Add webhook"
+  },
+  "SendTest": {
+    "One": "Send test"
+  },
+  "TestSent": {
+    "One": "Test sent."
+  },
+  "ApiTokens": {
+    "One": "API Tokens"
+  },
+  "ApiTokenTip": {
+    "One": "Read-only access for scripts and monitoring: the overview, devices, users, groups and logs. Send it as \"Authorization: Bearer <token>\"."
+  },
+  "ValidDays": {
+    "One": "Days (0 = no expiry)"
+  },
+  "TokenOnce": {
+    "One": "Copy this token now. It is not shown again."
+  },
+  "TokenStart": {
+    "One": "Starts with"
+  },
+  "Never": {
+    "One": "Never"
+  },
+  "LastUsed": {
+    "One": "Last used"
+  },
+  "RetentionTitle": {
+    "One": "Log retention"
+  },
+  "RetentionDays": {
+    "One": "Keep logs for (days)"
+  },
+  "RetentionTip": {
+    "One": "0 keeps everything. Applies to sign-in, connection, file, alarm and admin action logs."
+  },
+  "RetentionConfirm": {
+    "One": "Entries older than this are deleted now and from then on. Continue?"
+  },
+  "InstallerShortTip": {
+    "One": "This short name sets only the server and key. Add the API address in the app afterwards."
   }
 }

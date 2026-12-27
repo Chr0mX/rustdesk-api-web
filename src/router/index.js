@@ -113,6 +113,12 @@ export const asyncRoutes = [
     component: () => import('@/layout/index.vue'),
     children: [
       {
+        path: 'overview',
+        name: 'Overview',
+        meta: { title: 'Overview', icon: 'DataBoard' /*keepAlive: true*/ },
+        component: () => import('@/views/overview/index.vue'),
+      },
+      {
         path: 'peer',
         name: 'Peer',
         meta: { title: 'PeerManage', icon: 'Monitor' /*keepAlive: true*/ },
@@ -191,6 +197,12 @@ export const asyncRoutes = [
         component: () => import('@/views/audit/connList.vue'),
       },
       {
+        path: '/auditAlarm',
+        name: 'AuditAlarm',
+        meta: { title: 'AlarmLog', icon: 'Warning' /*keepAlive: true*/ },
+        component: () => import('@/views/audit/alarmList.vue'),
+      },
+      {
         path: '/auditFile',
         name: 'AuditFile',
         meta: { title: 'AuditFileLog', icon: 'Files' /*keepAlive: true*/ },
@@ -240,6 +252,24 @@ export const asyncRoutes = [
         name: 'SettingsSecurity',
         meta: { title: 'Security', icon: 'Lock' /*keepAlive: true*/ },
         component: () => import('@/views/settings/security.vue'),
+      },
+      {
+        path: 'policy',
+        name: 'SettingsPolicy',
+        meta: { title: 'DevicePolicy', icon: 'SetUp' /*keepAlive: true*/ },
+        component: () => import('@/views/settings/policy.vue'),
+      },
+      {
+        path: 'alerts',
+        name: 'SettingsAlerts',
+        meta: { title: 'Alerts', icon: 'Bell' /*keepAlive: true*/ },
+        component: () => import('@/views/settings/alerts.vue'),
+      },
+      {
+        path: 'tokens',
+        name: 'SettingsTokens',
+        meta: { title: 'ApiTokens', icon: 'Key' /*keepAlive: true*/ },
+        component: () => import('@/views/settings/tokens.vue'),
       },
       {
         path: 'license',

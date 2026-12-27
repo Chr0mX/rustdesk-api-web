@@ -32,8 +32,9 @@
         <el-table-column prop="uuid" label="uuid" align="center" width="120" show-overflow-tooltip/>
         <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
         <el-table-column :label="T('CloseTime')" prop="close_time" align="center"/>
-        <el-table-column :label="T('Actions')" align="center" width="150">
+        <el-table-column :label="T('Actions')" align="center" width="220">
           <template #default="{row}">
+            <el-button v-if="row.live" type="warning" @click="toDisconnect(row)">{{ T('Disconnect') }}</el-button>
             <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>
         </el-table-column>
@@ -55,6 +56,8 @@
   import { onActivated, onMounted, ref, watch } from 'vue'
   import { useRepositories } from '@/views/audit/reponsitories'
   import { T } from '@/utils/i18n'
+  import { ElMessage, ElMessageBox } from 'element-plus'
+  import { disconnect } from '@/api/insight'
 
   const {
     listRes,
@@ -72,6 +75,16 @@
   watch(() => listQuery.page, getList)
 
   watch(() => listQuery.page_size, handlerQuery)
+  const toDisconnect = async (row) => {
+    const ok = await ElMessageBox.confirm(T('Confirm?', { param: T('Disconnect') }), {
+      confirmButtonText: T('Confirm'), cancelButtonText: T('Cancel'), type: 'warning',
+    }).catch(_ => false)
+    if (ok && await disconnect(row.id).catch(_ => false)) {
+      ElMessage.success(T('DisconnectSent'))
+      // The device acts at its next heartbeat, a few seconds away.
+      setTimeout(getList, 8000)
+    }
+  }
   const multipleSelection = ref([])
   const handleSelectionChange = (val) => {
     multipleSelection.value = val

@@ -45,12 +45,25 @@
         </el-form-item>
       </el-form>
     </el-card>
+    <el-card shadow="hover" style="margin-top: 16px;">
+      <template #header>{{ T('RetentionTitle') }}</template>
+      <el-form label-width="180px" label-position="left">
+        <el-form-item :label="T('RetentionDays')">
+          <el-input-number v-model="retentionDays" :min="0" :max="3650" :precision="0"/>
+          <div class="field-hint">{{ T('RetentionTip') }}</div>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="handleRetention">{{ T('Save') }}</el-button>
+        </el-form-item>
+      </el-form>
+    </el-card>
   </div>
 </template>
 
 <script setup>
   import { onMounted, reactive, ref } from 'vue'
-  import { ElMessage } from 'element-plus'
+  import { ElMessage, ElMessageBox } from 'element-plus'
+  import { getRetention, saveRetention } from '@/api/insight'
   import { T } from '@/utils/i18n'
   import { security as getSecurityConfig, updateSecurityConfig } from '@/api/config'
 
@@ -82,6 +95,28 @@
     isLoading.value = false
   }
   onMounted(fetchConfig)
+
+  const retentionDays = ref(0)
+  onMounted(async () => {
+    const res = await getRetention().catch(_ => false)
+    if (res) {
+      retentionDays.value = res.data.days
+    }
+  })
+  const handleRetention = async () => {
+    // Deleting is immediate and cannot be undone.
+    if (retentionDays.value) {
+      const ok = await ElMessageBox.confirm(T('RetentionConfirm'), {
+        confirmButtonText: T('Confirm'), cancelButtonText: T('Cancel'), type: 'warning',
+      }).catch(_ => false)
+      if (!ok) {
+        return
+      }
+    }
+    if (await saveRetention(retentionDays.value || 0).catch(_ => false)) {
+      ElMessage.success(T('SaveSuccess'))
+    }
+  }
 
   const handleSubmit = async () => {
     const res = await updateSecurityConfig({ ...form, ban_threshold: form.ban_threshold || 0 }).catch(_ => false)
