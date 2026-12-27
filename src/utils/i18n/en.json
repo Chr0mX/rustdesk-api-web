@@ -1080,5 +1080,206 @@
   },
   "ConnectionRepeatTip": {
     "One": "No new alert for the same person, device, session type and address within this time. 0 alerts every time."
+  },
+  "AlertLayout": {
+    "One": "Alert Layout"
+  },
+  "AlertType": {
+    "One": "Alert type"
+  },
+  "ResetToDefault": {
+    "One": "Reset to default"
+  },
+  "NotSaved": {
+    "One": "Not saved"
+  },
+  "Insert": {
+    "One": "Insert"
+  },
+  "Summary": {
+    "One": "Summary"
+  },
+  "Footer": {
+    "One": "Footer"
+  },
+  "Colour": {
+    "One": "Colour"
+  },
+  "SenderName": {
+    "One": "Sender name (Discord)"
+  },
+  "SenderHint": {
+    "One": "Blank keeps the webhook’s own name"
+  },
+  "AmberWhenNew": {
+    "One": "Amber when new"
+  },
+  "Fields": {
+    "One": "Fields"
+  },
+  "FieldsTip": {
+    "One": "A line whose details are unknown is left out of that alert. **bold** works in the title and summary."
+  },
+  "Label": {
+    "One": "Label"
+  },
+  "Value": {
+    "One": "Value"
+  },
+  "SideBySide": {
+    "One": "Side by side"
+  },
+  "TapToCopy": {
+    "One": "Tap to copy"
+  },
+  "MoveUp": {
+    "One": "Move up"
+  },
+  "MoveDown": {
+    "One": "Move down"
+  },
+  "AddField": {
+    "One": "Add field"
+  },
+  "Preview": {
+    "One": "Preview"
+  },
+  "PreviewTip": {
+    "One": "Shows made-up details. Discord on a phone stacks side-by-side fields. Slack, Telegram, ntfy and email use the same wording."
+  },
+  "ResetLayoutConfirm": {
+    "One": "Put this alert type back to the default layout?"
+  },
+  "Detail_device": {
+    "One": "Device name"
+  },
+  "Detail_device_id": {
+    "One": "Device ID"
+  },
+  "Detail_os": {
+    "One": "System"
+  },
+  "Detail_pc_user": {
+    "One": "User logged in on the PC"
+  },
+  "Detail_from": {
+    "One": "Who connected (name, else ID)"
+  },
+  "Detail_from_name": {
+    "One": "Their name"
+  },
+  "Detail_from_id": {
+    "One": "Their ID"
+  },
+  "Detail_session": {
+    "One": "Session type"
+  },
+  "Detail_auth": {
+    "One": "How they were let in"
+  },
+  "Detail_own_device": {
+    "One": "Your device with their ID"
+  },
+  "Detail_ip": {
+    "One": "IP address"
+  },
+  "Detail_ip_type": {
+    "One": "LAN or internet"
+  },
+  "Detail_ip_links": {
+    "One": "IP lookup links"
+  },
+  "Detail_history": {
+    "One": "History of who connected"
+  },
+  "Detail_earlier": {
+    "One": "Earlier connections to this PC"
+  },
+  "Detail_first_seen": {
+    "One": "First seen"
+  },
+  "Detail_last_seen": {
+    "One": "Last seen"
+  },
+  "Detail_address_history": {
+    "One": "New or known address"
+  },
+  "Detail_console_account": {
+    "One": "Console account their app uses"
+  },
+  "Detail_pc": {
+    "One": "PC summary"
+  },
+  "Detail_app_version": {
+    "One": "RustDesk version"
+  },
+  "Detail_cpu": {
+    "One": "Processor"
+  },
+  "Detail_memory": {
+    "One": "Memory"
+  },
+  "Detail_owner": {
+    "One": "Owner in the console"
+  },
+  "Detail_server_name": {
+    "One": "Console name"
+  },
+  "Detail_server_version": {
+    "One": "Console version"
+  },
+  "Detail_console_link": {
+    "One": "Link to the console"
+  },
+  "Detail_time": {
+    "One": "Time"
+  },
+  "Detail_what": {
+    "One": "What happened"
+  },
+  "Detail_detail": {
+    "One": "Extra detail"
+  },
+  "Detail_account": {
+    "One": "Account"
+  },
+  "Detail_where": {
+    "One": "Where they tried"
+  },
+  "Detail_reason": {
+    "One": "Reason"
+  },
+  "Detail_client_device": {
+    "One": "Their device"
+  },
+  "Detail_failures": {
+    "One": "Failures so far"
+  },
+  "Detail_ban_time": {
+    "One": "Ban length"
+  },
+  "Detail_through": {
+    "One": "Console, web client or app"
+  },
+  "Detail_platform": {
+    "One": "Platform"
+  },
+  "Detail_method": {
+    "One": "Password or single sign-on"
+  },
+  "Detail_two_factor": {
+    "One": "Two-factor on or off"
+  },
+  "Detail_change": {
+    "One": "What changed"
+  },
+  "Detail_token": {
+    "One": "Token name"
+  },
+  "Detail_expires": {
+    "One": "Token expiry"
+  },
+  "Title": {
+    "One": "Title"
   }
 }

@@ -266,6 +266,12 @@ export const asyncRoutes = [
         component: () => import('@/views/settings/alerts.vue'),
       },
       {
+        path: 'alertLayout',
+        name: 'SettingsAlertLayout',
+        meta: { title: 'AlertLayout', icon: 'Brush' /*keepAlive: true*/ },
+        component: () => import('@/views/settings/alertLayout.vue'),
+      },
+      {
         path: 'tokens',
         name: 'SettingsTokens',
         meta: { title: 'ApiTokens', icon: 'Key' /*keepAlive: true*/ },

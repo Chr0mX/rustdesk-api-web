@@ -17,3 +17,10 @@ export const saveRetention = (days) => post('/config/retention', { days })
 export const tokenList = () => get('/api_token/list')
 export const tokenCreate = (name, days) => post('/api_token/create', { name, days })
 export const tokenDelete = (id) => post('/api_token/delete', { id })
+export const getLayouts = () => get('/config/alert_layouts')
+export const saveLayout = (event, layout) => post('/config/alert_layouts', { event, layout })
+export const resetLayout = (event) => post('/config/alert_layouts/reset', { event })
+export const testLayout = (event, layout) => post('/config/alert_layouts/test', { event, layout })
+// The preview runs while someone types, so its errors are shown in place.
+export const previewLayout = (event, layout) =>
+  request({ url: '/config/alert_layouts/preview', method: 'post', data: { event, layout }, silentError: true })
