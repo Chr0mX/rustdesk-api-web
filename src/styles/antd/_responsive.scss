@@ -1,0 +1,348 @@
+// Phones are below 768px, tablets 768px to 991px, as in Ant Design. The layout
+// itself already turns the sidebar into a drawer below 768px.
+$phone: 767.98px;
+$tablet: 991.98px;
+
+// ---- Tablets and phones ---------------------------------------------------
+
+@media (max-width: $tablet) {
+  // Pages ask for dialogs up to 900px wide.
+  .el-dialog {
+    max-width: 92vw;
+  }
+
+  // Widths fixed by individual pages.
+  html .app-main .info-form,
+  html .app-main .simple-card {
+    max-width: 100%;
+  }
+
+  // A pinned column covers half a tablet's table, and most of a phone's.
+  html .el-table .el-table__cell.el-table-fixed-column--left,
+  html .el-table .el-table__cell.el-table-fixed-column--right {
+    position: static !important;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  // Long wording wraps instead of running out of its card.
+  .el-checkbox {
+    height: auto;
+    white-space: normal;
+
+    .el-checkbox__label {
+      line-height: 1.5;
+    }
+  }
+
+  .el-card__body > .el-tag {
+    height: auto;
+    min-height: 24px;
+    padding-block: 4px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .el-pagination {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+}
+
+// ---- Phones ---------------------------------------------------------------
+
+@media (max-width: $phone) {
+  // Room for notches and the home indicator.
+  html .el-header.app-header {
+    height: calc(48px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  }
+
+  html .el-main.app-main {
+    padding: 8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+
+  html .app-container .header-tags {
+    padding: 6px 8px;
+  }
+
+  // The navigation drawer: never wider than most of the screen.
+  .el-drawer.menu-drawer {
+    --sideBarWidth: min(260px, 80vw);
+
+    .el-drawer__body {
+      background-color: var(--app-sider-bg);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .el-menu.menus {
+      --el-menu-item-height: 44px;
+      --el-menu-sub-item-height: 44px;
+    }
+  }
+
+  // Any other side panel takes the whole screen.
+  .el-drawer.rtl:not(.menu-drawer),
+  .el-drawer.ltr:not(.menu-drawer) {
+    width: 100% !important;
+  }
+
+  // Header: finger-sized targets, and a long user name is cut off.
+  .app-header {
+    .ex-icon {
+      min-width: 40px;
+      justify-content: center;
+      margin-right: 4px;
+    }
+
+    .setting .menu-item {
+      margin-left: 8px;
+    }
+
+    .setting .title {
+      min-width: 40px;
+      min-height: 40px;
+    }
+
+    .setting .nickname {
+      display: inline-block;
+      max-width: 96px;
+      padding: 0 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  // ---- Controls. 16px text stops iOS zooming in on focus. ---------------
+
+  .el-input__inner,
+  .el-textarea__inner,
+  .el-select__wrapper,
+  .el-select__input {
+    font-size: 16px;
+  }
+
+  html .el-input,
+  html .el-input-number {
+    --el-input-height: 40px;
+  }
+
+  html .el-select__wrapper {
+    min-height: 40px;
+  }
+
+  html .el-button {
+    min-height: 40px;
+  }
+
+  html .el-button.is-circle {
+    min-width: 40px;
+  }
+
+  // Rows would grow too tall at 40px.
+  html .el-button--small,
+  html .el-table .el-button {
+    min-height: 36px;
+  }
+
+  .el-checkbox,
+  .el-radio {
+    min-height: 36px;
+  }
+
+  .el-dropdown-menu__item {
+    min-height: 40px;
+  }
+
+  .el-radio-group {
+    flex-wrap: wrap;
+  }
+
+  .el-button,
+  .el-menu-item,
+  .el-sub-menu__title,
+  .el-tag,
+  .el-checkbox,
+  .el-radio,
+  .el-pager li {
+    touch-action: manipulation;
+  }
+
+  // ---- Forms: labels above fields. !important answers the label widths the
+  // pages set inline. ---------------------------------------------------
+
+  html .el-form:not(.el-form--inline) .el-form-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    > .el-form-item__label,
+    .el-form-item__label-wrap > .el-form-item__label {
+      width: auto !important;
+      height: auto;
+      justify-content: flex-start;
+      margin-bottom: 4px;
+      padding-right: 0;
+      line-height: 22px;
+      text-align: left;
+    }
+
+    .el-form-item__label-wrap,
+    > .el-form-item__content {
+      margin-left: 0 !important;
+    }
+  }
+
+  // Filter bars are already stacked (style.scss); their buttons share the row.
+  html .el-form--inline .el-form-item .el-form-item__content {
+    width: 100%;
+    gap: 8px;
+
+    > .el-button,
+    > .el-dropdown {
+      flex: 1 1 40%;
+      margin-left: 0;
+    }
+
+    > .el-dropdown .el-button {
+      width: 100%;
+    }
+  }
+
+  // ---- Tables scroll sideways inside themselves. ------------------------
+
+  .el-table .el-scrollbar__wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  // Element Plus breaks anywhere, which stacks letters in narrow columns.
+  .el-table .cell {
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  // ---- Overlays ---------------------------------------------------------
+
+  // style.scss forces 94vw; the body scrolls and the buttons stay in view.
+  html .el-dialog {
+    --el-dialog-width: 92vw;
+    --el-dialog-margin-top: 6vh;
+    --el-dialog-padding-primary: 16px;
+    width: 92vw !important;
+    display: flex;
+    flex-direction: column;
+    max-height: 88vh;
+    margin-bottom: 0;
+
+    .el-dialog__body {
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .el-dialog__footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+
+      .el-button {
+        margin-left: 0;
+      }
+    }
+
+    .dialog-form {
+      margin: 4px auto;
+    }
+  }
+
+  .el-message-box {
+    max-width: 92vw;
+
+    .el-message-box__btns {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  }
+
+  .el-notification {
+    max-width: calc(100vw - 32px);
+  }
+
+  .el-popper {
+    max-width: calc(100vw - 16px);
+  }
+
+  html .el-popover.el-popper {
+    min-width: 0;
+    max-width: calc(100vw - 16px);
+  }
+
+  .el-picker__popper {
+    overflow-x: auto;
+  }
+
+  // ---- Tabs and pagination ----------------------------------------------
+
+  .el-tabs__nav-scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .el-tabs__nav-wrap.is-scrollable {
+    padding: 0;
+
+    .el-tabs__nav-prev,
+    .el-tabs__nav-next {
+      display: none;
+    }
+
+    .el-tabs__nav {
+      transform: none !important; // the finger scrolls instead
+    }
+  }
+
+  .el-pagination {
+    --el-pagination-button-width: 36px;
+    --el-pagination-button-height: 36px;
+    justify-content: center;
+    column-gap: 4px;
+
+    .el-pager {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  // ---- Pages ------------------------------------------------------------
+
+  // The server command cards, one to a row.
+  html .app-main .el-space {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    > .el-space__item {
+      max-width: 100%;
+      margin-right: 0 !important;
+    }
+
+    .simple-card {
+      width: auto;
+      min-width: 0;
+      margin: 0;
+    }
+  }
+
+  html .login-container .login-card {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  html .login-container {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,119 @@
+// Colour, border, radius and shadow values, as Element Plus variables.
+@use 'sass:color';
+
+// Element Plus derives its hover, plain and disabled states from these shades:
+// light-N mixes N*10% of $tint into the colour, dark-2 mixes 20% of $shade.
+@mixin palette($name, $base, $tint, $shade) {
+  --el-color-#{$name}: #{$base};
+  @each $n in 3, 5, 7, 8, 9 {
+    --el-color-#{$name}-light-#{$n}: #{color.mix($tint, $base, $n * 10%)};
+  }
+  --el-color-#{$name}-dark-2: #{color.mix($shade, $base, 20%)};
+}
+
+$success: #52c41a;
+$warning: #faad14;
+$danger: #ff4d4f;
+$info: #8c8c8c; // neutral on purpose: blue would recolour every plain tag
+
+:root {
+  @include palette(primary, #1677ff, #ffffff, #000000);
+  @include palette(success, $success, #ffffff, #000000);
+  @include palette(warning, $warning, #ffffff, #000000);
+  @include palette(danger, $danger, #ffffff, #000000);
+  @include palette(error, $danger, #ffffff, #000000);
+  @include palette(info, $info, #ffffff, #000000);
+  --el-color-primary-rgb: 22, 119, 255;
+  --el-color-success-rgb: 82, 196, 26;
+  --el-color-warning-rgb: 250, 173, 20;
+  --el-color-danger-rgb: 255, 77, 79;
+  --el-color-error-rgb: 255, 77, 79;
+  --el-color-info-rgb: 140, 140, 140;
+  --primaryColor: var(--el-color-primary);
+
+  --el-border-radius-base: 6px;
+  --el-border-radius-small: 4px;
+
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f5f5f5;
+  --el-bg-color-overlay: #ffffff;
+
+  --el-text-color-primary: #1f1f1f;
+  --el-text-color-regular: #595959;
+  --el-text-color-secondary: #8c8c8c;
+  --el-text-color-placeholder: #bfbfbf;
+  --el-text-color-disabled: #bfbfbf;
+
+  --el-border-color: #d9d9d9;
+  --el-border-color-light: #f0f0f0;
+  --el-border-color-lighter: #f0f0f0;
+  --el-border-color-extra-light: #f5f5f5;
+  --el-border-color-dark: #bfbfbf;
+  --el-border-color-darker: #a6a6a6;
+  --el-border-color-hover: var(--el-color-primary-light-3);
+
+  --el-fill-color: #f0f0f0;
+  --el-fill-color-light: #f5f5f5;
+  --el-fill-color-lighter: #fafafa;
+  --el-fill-color-extra-light: #fafafa;
+  --el-fill-color-dark: #e8e8e8;
+  --el-fill-color-darker: #e0e0e0;
+  --el-fill-color-blank: #ffffff;
+
+  --el-box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  --el-box-shadow-light: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12);
+  --el-box-shadow-lighter: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02);
+
+  // Not Element Plus variables.
+  --app-focus-halo: 0 0 0 3px rgba(5, 145, 255, 0.12);
+  --app-error-halo: 0 0 0 3px rgba(255, 77, 79, 0.12);
+  --app-primary-shadow: 0 2px 0 rgba(5, 145, 255, 0.1);
+  --app-table-header-bg: #fafafa;
+  --app-table-hover-bg: #fafafa;
+  --app-sider-bg: #001529;
+  --app-sider-sub-bg: #000c17;
+}
+
+// VueUse's useDark puts this class on <html>.
+html.dark {
+  $canvas: #141414;
+  @include palette(primary, #1668dc, $canvas, #ffffff);
+  @include palette(success, color.mix($canvas, $success, 15%), $canvas, #ffffff);
+  @include palette(warning, color.mix($canvas, $warning, 15%), $canvas, #ffffff);
+  @include palette(danger, color.mix($canvas, $danger, 15%), $canvas, #ffffff);
+  @include palette(error, color.mix($canvas, $danger, 15%), $canvas, #ffffff);
+  @include palette(info, $info, $canvas, #ffffff);
+  --el-color-primary-rgb: 22, 104, 220;
+
+  --el-bg-color: #141414;
+  --el-bg-color-page: #000000;
+  --el-bg-color-overlay: #1f1f1f;
+
+  --el-text-color-primary: rgba(255, 255, 255, 0.88);
+  --el-text-color-regular: rgba(255, 255, 255, 0.72);
+  --el-text-color-secondary: rgba(255, 255, 255, 0.48);
+  --el-text-color-placeholder: rgba(255, 255, 255, 0.3);
+  --el-text-color-disabled: rgba(255, 255, 255, 0.28);
+
+  --el-border-color: #424242;
+  --el-border-color-light: #303030;
+  --el-border-color-lighter: #303030;
+  --el-border-color-extra-light: #262626;
+  --el-border-color-dark: #525252;
+  --el-border-color-darker: #636363;
+  --el-border-color-hover: var(--el-color-primary);
+
+  --el-fill-color: #262626;
+  --el-fill-color-light: #1d1d1d;
+  --el-fill-color-lighter: #1a1a1a;
+  --el-fill-color-extra-light: #181818;
+  --el-fill-color-dark: #303030;
+  --el-fill-color-darker: #3a3a3a;
+  --el-fill-color-blank: #141414;
+
+  --app-focus-halo: 0 0 0 3px rgba(22, 104, 220, 0.28);
+  --app-error-halo: 0 0 0 3px rgba(220, 68, 70, 0.28);
+  --app-primary-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  --app-table-header-bg: #1d1d1d;
+  --app-table-hover-bg: #1f1f1f;
+}

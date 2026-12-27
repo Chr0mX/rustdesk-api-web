@@ -1,0 +1,5 @@
+// Ant Design v5 / Pro look for the admin console. Everything lives here so the
+// pages stay as they are. Imported once, from main.js, after Element Plus.
+@use './tokens';
+@use './components';
+@use './responsive';

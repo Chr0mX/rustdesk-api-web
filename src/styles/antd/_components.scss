@@ -1,0 +1,163 @@
+// The look of individual components. Selectors that must beat a page's scoped
+// style carry an extra "html" for one step more specificity.
+
+body {
+  background-color: var(--el-bg-color-page);
+  color: var(--el-text-color-primary);
+}
+
+// ---- Shell ----------------------------------------------------------------
+
+html .el-main.app-main {
+  background-color: var(--el-bg-color-page);
+}
+
+.app-header .header-logo .title {
+  font-weight: 600;
+}
+
+// The row of open pages, as quiet chips on a hairline bar.
+html .app-container .header-tags {
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: var(--el-bg-color);
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+html .header-tags .tag {
+  flex-shrink: 0;
+  border-radius: var(--el-border-radius-base);
+}
+
+// Sidebar: Ant Design Pro's dark sider in both modes.
+html .el-scrollbar.scroll-sidebar {
+  background-color: var(--app-sider-bg);
+}
+
+.el-menu.menus,
+.el-menu--popup {
+  --el-menu-bg-color: var(--app-sider-bg);
+  --el-menu-text-color: rgba(255, 255, 255, 0.65);
+  --el-menu-hover-text-color: #ffffff;
+  --el-menu-active-color: #ffffff;
+  --el-menu-hover-bg-color: rgba(255, 255, 255, 0.08);
+  --el-menu-item-height: 40px;
+  --el-menu-sub-item-height: 40px;
+}
+
+.el-menu.menus {
+  .el-menu {
+    --el-menu-bg-color: var(--app-sider-sub-bg);
+  }
+
+  .el-menu-item,
+  .el-sub-menu__title {
+    width: auto;
+    margin: 4px 8px;
+    border-radius: var(--el-border-radius-base);
+  }
+
+  .el-menu-item.is-active {
+    background-color: var(--el-color-primary);
+  }
+
+  .el-sub-menu.is-active > .el-sub-menu__title {
+    color: #ffffff;
+  }
+
+  // Folded to icons.
+  &.el-menu--collapse {
+    .el-menu-item,
+    .el-sub-menu__title {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .el-menu-tooltip__trigger {
+      justify-content: center;
+      padding: 0;
+    }
+  }
+}
+
+.el-menu--popup .el-menu-item.is-active {
+  background-color: var(--el-color-primary);
+}
+
+// ---- Surfaces -------------------------------------------------------------
+
+.el-card {
+  --el-card-border-radius: 8px;
+  --el-card-border-color: var(--el-border-color-lighter);
+
+  &.is-always-shadow,
+  &.is-hover-shadow:hover,
+  &.is-hover-shadow:focus {
+    box-shadow: none;
+  }
+}
+
+// Element Plus lifts dark cards to the overlay colour; keep them on the base.
+html.dark .el-card {
+  --el-card-bg-color: var(--el-bg-color);
+}
+
+.el-dialog {
+  --el-dialog-border-radius: 8px;
+  --el-dialog-padding-primary: 20px;
+  --el-dialog-bg-color: var(--el-bg-color-overlay);
+}
+
+.el-message-box {
+  --el-messagebox-border-radius: 8px;
+  --el-messagebox-padding-primary: 20px;
+}
+
+.el-popper.is-light,
+.el-dropdown__popper.el-popper,
+.el-notification {
+  border-radius: 8px;
+}
+
+// ---- Tables ---------------------------------------------------------------
+
+.el-table {
+  --el-table-header-bg-color: var(--app-table-header-bg);
+  --el-table-header-text-color: var(--el-text-color-primary);
+  --el-table-row-hover-bg-color: var(--app-table-hover-bg);
+  --el-table-border-color: var(--el-border-color-lighter);
+
+  th.el-table__cell > .cell {
+    font-weight: 600;
+  }
+}
+
+// ---- Controls -------------------------------------------------------------
+
+// Filter bars set a narrow label width; a long label would wrap into the row
+// below, so it takes the room it needs instead.
+html .list-query .el-form--inline .el-form-item__label {
+  width: auto !important;
+  min-width: 80px;
+  white-space: nowrap;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--el-color-primary) inset, var(--app-focus-halo);
+}
+
+.el-form-item.is-error {
+  .el-input__wrapper.is-focus,
+  .el-select__wrapper.is-focused,
+  .el-textarea__inner:focus {
+    box-shadow: 0 0 0 1px var(--el-color-danger) inset, var(--app-error-halo);
+  }
+}
+
+.el-button--primary:not(.is-plain, .is-text, .is-link, .is-disabled) {
+  box-shadow: var(--app-primary-shadow);
+}
