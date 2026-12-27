@@ -31,6 +31,7 @@
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
+          <el-button @click="resetFilters">{{ T('Reset') }}</el-button>
           <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
           <el-button type="success" @click="toExport">{{ T('Export') }}</el-button>
           <el-popover :visible="showImport" placement="bottom" :width="600">
@@ -287,15 +288,30 @@
   const listRes = reactive({
     list: [], total: 0, loading: false,
   })
+  // The filters and page size are remembered between visits; the page is not.
+  const FILTERS_KEY = 'peer_list_filters'
+  const emptyFilters = { time_ago: null, id: '', hostname: '', username: '', ip: '' }
+  const savedFilters = () => {
+    try {
+      return JSON.parse(localStorage.getItem(FILTERS_KEY)) || {}
+    } catch (e) {
+      return {}
+    }
+  }
   const listQuery = reactive({
     page: 1,
     page_size: 10,
-    time_ago: null,
-    id: '',
-    hostname: '',
-    username: '',
-    ip: '',
+    ...emptyFilters,
+    ...savedFilters(),
   })
+  watch(() => {
+    const { page, ...kept } = listQuery
+    return JSON.stringify(kept)
+  }, (value) => localStorage.setItem(FILTERS_KEY, value))
+  const resetFilters = () => {
+    Object.assign(listQuery, emptyFilters)
+    handlerQuery()
+  }
 
   const getList = async () => {
     listRes.loading = true

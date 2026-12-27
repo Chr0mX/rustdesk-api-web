@@ -26,6 +26,9 @@ export const useAppStore = defineStore({
       title: 'Rustdesk API Admin',
       hello: '',
       sideIsCollapse: false,
+      // Below 768px the menu is a slide-out drawer instead of a side column.
+      isPhone: false,
+      drawerOpen: false,
       logo,
       langs: langs,
       lang: defaultLang,
@@ -44,7 +47,11 @@ export const useAppStore = defineStore({
 
   actions: {
     sideCollapse () {
-      this.setting.sideIsCollapse = !this.setting.sideIsCollapse
+      if (this.setting.isPhone) {
+        this.setting.drawerOpen = !this.setting.drawerOpen
+      } else {
+        this.setting.sideIsCollapse = !this.setting.sideIsCollapse
+      }
     },
     setLang (lang) {
       console.log('setLang', lang)

@@ -1,7 +1,11 @@
 <template>
   <el-config-provider :locale="appStore.setting.locale.value">
     <el-container :style="{'--sideBarWidth': sideBarWidth}">
-      <el-aside :width="leftWidth" class="app-left">
+      <el-drawer v-if="appStore.setting.isPhone" v-model="appStore.setting.drawerOpen" direction="ltr"
+                 size="var(--sideBarWidth)" :with-header="false" class="menu-drawer">
+        <g-aside></g-aside>
+      </el-drawer>
+      <el-aside v-else :width="leftWidth" class="app-left">
         <g-aside></g-aside>
       </el-aside>
       <el-container class="app-container ">
@@ -29,7 +33,8 @@
 <script setup>
   import { useAppStore } from '@/store/app'
   import { useTagsStore } from '@/store/tags'
-  import { ref, computed, onMounted, onUnmounted } from 'vue'
+  import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+  import { useRoute } from 'vue-router'
   import Tags from '@/layout/components/tags/index.vue'
   import GAside from '@/layout/components/aside.vue'
   import GHeader from '@/layout/components/header.vue'
@@ -43,40 +48,28 @@
 
   cachedTags.value = tagStore.cached
 
-  // Nothing in this layout ever reacted to viewport size before - the
-  // sidebar only ever collapsed via the header's manual toggle, so a
-  // narrow/resized window just overflowed instead of reflowing (this is
-  // the actual cause of the "UI scaling issues when resizing" report,
-  // together with the fixed-width table columns fixed elsewhere).
-  //
-  // This only auto-drives the same manual sideIsCollapse flag the header
-  // toggle already uses, and only on the two edges of crossing the
-  // breakpoint - not on every resize event - so it doesn't fight a user
-  // who manually re-expands the sidebar while narrow (that stays expanded
-  // until they resize back across the breakpoint again). 768px matches
-  // the common tablet/mobile breakpoint convention (same value Element
-  // Plus's own docs use for its grid system).
-  const MOBILE_BREAKPOINT = 768
-  let isMobile = window.innerWidth < MOBILE_BREAKPOINT
-  let collapseBeforeMobile = null
-  const handleResize = () => {
-    const nowMobile = window.innerWidth < MOBILE_BREAKPOINT
-    if (nowMobile && !isMobile) {
-      collapseBeforeMobile = appStore.setting.sideIsCollapse
-      if (!appStore.setting.sideIsCollapse) appStore.sideCollapse()
-    } else if (!nowMobile && isMobile) {
-      if (collapseBeforeMobile !== null && appStore.setting.sideIsCollapse !== collapseBeforeMobile) {
-        appStore.sideCollapse()
-      }
-      collapseBeforeMobile = null
+  // Narrow screens get the menu in a drawer, opened by the header button.
+  // The desktop's collapsed/expanded choice is put back on the way out.
+  const phone = window.matchMedia('(max-width: 767px)')
+  let collapseOnDesktop = null
+  const applyWidth = () => {
+    appStore.setting.isPhone = phone.matches
+    appStore.setting.drawerOpen = false
+    if (phone.matches && collapseOnDesktop === null) {
+      collapseOnDesktop = appStore.setting.sideIsCollapse
+      appStore.setting.sideIsCollapse = false
+    } else if (!phone.matches && collapseOnDesktop !== null) {
+      appStore.setting.sideIsCollapse = collapseOnDesktop
+      collapseOnDesktop = null
     }
-    isMobile = nowMobile
   }
+  const route = useRoute()
+  watch(() => route.path, () => { appStore.setting.drawerOpen = false })
   onMounted(() => {
-    handleResize()
-    window.addEventListener('resize', handleResize)
+    applyWidth()
+    phone.addEventListener('change', applyWidth)
   })
-  onUnmounted(() => window.removeEventListener('resize', handleResize))
+  onUnmounted(() => phone.removeEventListener('change', applyWidth))
 </script>
 
 <style lang="scss" scoped>

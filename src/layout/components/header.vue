@@ -1,6 +1,6 @@
 <template>
   <el-icon class="ex-icon" @click="expandOrFoldSlider">
-    <el-icon-expand v-if="setting.sideIsCollapse"></el-icon-expand>
+    <el-icon-expand v-if="setting.sideIsCollapse || setting.isPhone"></el-icon-expand>
     <el-icon-fold v-else></el-icon-fold>
   </el-icon>
   <div class="header-logo">
