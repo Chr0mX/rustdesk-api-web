@@ -6,7 +6,18 @@
     </div>
     <div class="subtitle">Web Client</div>
     <el-card class="login-card" shadow="always">
-      <el-form ref="formRef" :model="form" :rules="rules" @keyup.enter="handleLogin">
+      <el-form v-if="challenge" @submit.prevent="handleCode" @keyup.enter="handleCode">
+        <el-form-item>
+          <el-input v-model="code" placeholder="Code from your authenticator app, or a recovery code" autocomplete="one-time-code" autofocus/>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" :loading="loading" style="width: 100%" @click="handleCode">Verify</el-button>
+        </el-form-item>
+        <el-form-item>
+          <el-button style="width: 100%" @click="challenge = ''">Back</el-button>
+        </el-form-item>
+      </el-form>
+      <el-form v-else ref="formRef" :model="form" :rules="rules" @keyup.enter="handleLogin">
         <el-form-item prop="username">
           <el-input v-model="form.username" placeholder="Username" autocomplete="username"/>
         </el-form-item>
@@ -24,7 +35,7 @@
 <script setup>
   import { reactive, ref } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
-  import { login } from '@/webclient/api/user'
+  import { login, loginTfa } from '@/webclient/api/user'
   import { useWebclientUserStore } from '@/webclient/store/user'
 
   const router = useRouter()
@@ -68,6 +79,29 @@
     if (!res) {
       return
     }
+    if (res.tfa_type === 'tfa_check') {
+      challenge.value = res.secret
+      code.value = ''
+      return
+    }
+    await signedIn(res)
+  }
+
+  const challenge = ref('')
+  const code = ref('')
+  const handleCode = async () => {
+    if (!code.value) {
+      return
+    }
+    loading.value = true
+    const res = await loginTfa(form.username, challenge.value, code.value).catch(() => false)
+    loading.value = false
+    if (res) {
+      await signedIn(res)
+    }
+  }
+
+  const signedIn = async (res) => {
     userStore.setUser(res)
     // Only same-app paths: a bare "/x" is fine, "//host" or "http://..." is not.
     const redirect = route.query.redirect

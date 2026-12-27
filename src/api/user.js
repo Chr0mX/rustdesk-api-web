@@ -8,6 +8,15 @@ export function login (data) {
   })
 }
 
+// loginTfa is the second step when the account has two-factor sign-in on.
+export function loginTfa (data) {
+  return request({
+    url: '/login/tfa',
+    method: 'post',
+    data,
+  })
+}
+
 // logout tells the backend to invalidate this session - notably, it also
 // revokes any webclient session tied to this login (see rustdesk-api's
 // middleware.RevokeWebclientSession), so a webclient tab that had picked

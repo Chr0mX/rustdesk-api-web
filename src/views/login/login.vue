@@ -30,7 +30,22 @@
       </div>
       <div class="brand-subtitle">{{ appStore.setting.title }}</div>
 
-      <el-form v-if="!disablePwd" label-position="top" class="login-form">
+      <el-form v-if="challenge" label-position="top" class="login-form" @submit.prevent="verifyCode">
+        <el-form-item :label="T('TwoFactorCodeHint')">
+          <el-input v-model="code" :placeholder="T('TwoFactorCode')" autocomplete="one-time-code" autofocus
+                    @keyup.enter.native="verifyCode" class="login-input">
+            <template #prefix>
+              <el-icon><Lock/></el-icon>
+            </template>
+          </el-input>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="verifyCode" type="primary" class="login-button">{{ T('TwoFactorVerify') }}</el-button>
+          <el-button @click="backToPassword" class="login-button">{{ T('Back') }}</el-button>
+        </el-form-item>
+      </el-form>
+
+      <el-form v-else-if="!disablePwd" label-position="top" class="login-form">
         <el-form-item>
           <el-input v-model="form.username" :placeholder="T('Username')" class="login-input">
             <template #prefix>
@@ -60,7 +75,7 @@
         </el-form-item>
       </el-form>
 
-      <div class="divider" v-if="options.length > 0 && !disablePwd">
+      <div class="divider" v-if="options.length > 0 && !disablePwd && !challenge">
         <span>{{ T('or login in with') }}</span>
       </div>
 
@@ -123,11 +138,34 @@
 
   const captchaCode = ref('')
   const redirect = route.query?.redirect
+  const challenge = ref('')
+  const code = ref('')
+  const signedIn = () => {
+    ElMessage.success(T('LoginSuccess'))
+    router.push({ path: redirect || '/', replace: true })
+  }
+  const backToPassword = () => {
+    challenge.value = ''
+    code.value = ''
+    form.password = ''
+  }
+  const verifyCode = async () => {
+    const res = await userStore.loginTfa({ challenge: challenge.value, code: code.value, platform: form.platform }).catch(e => e)
+    if (!res.code) {
+      signedIn()
+    } else if (res.code === 111) {
+      // the step expired
+      backToPassword()
+    }
+  }
   const login = async () => {
     const res = await userStore.login(form).catch(e => e)
+    if (res.tfa_required) {
+      challenge.value = res.tfa_challenge
+      return
+    }
     if (!res.code) {
-      ElMessage.success(T('LoginSuccess'))
-      router.push({ path: redirect || '/', replace: true })
+      signedIn()
       return
     }
     if (res.code === 110) {

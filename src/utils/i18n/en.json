@@ -708,5 +708,86 @@
   },
   "PrivateKeyHiddenTip": {
     "One": "Kept on the server and never shown here. Server backups include it."
+  },
+  "TwoFactor": {
+    "One": "Two-factor sign-in"
+  },
+  "TwoFactorOn": {
+    "One": "On"
+  },
+  "TwoFactorOff": {
+    "One": "Off"
+  },
+  "TwoFactorSetUp": {
+    "One": "Set up"
+  },
+  "TwoFactorTurnOff": {
+    "One": "Turn off"
+  },
+  "TwoFactorScope": {
+    "One": "Applies to password sign-in here, in the web client and in RustDesk apps. Single sign-on uses your provider’s own checks."
+  },
+  "TwoFactorScan": {
+    "One": "Scan this with an authenticator app, then enter the 6-digit code it shows."
+  },
+  "TwoFactorManualKey": {
+    "One": "Or type this key into the app"
+  },
+  "TwoFactorCode": {
+    "One": "Code"
+  },
+  "TwoFactorCodeHint": {
+    "One": "Enter the code from your authenticator app, or a recovery code."
+  },
+  "TwoFactorVerify": {
+    "One": "Verify"
+  },
+  "Back": {
+    "One": "Back"
+  },
+  "RecoveryCodesTip": {
+    "One": "Save these recovery codes somewhere safe. Each works once if you lose your authenticator. They are not shown again."
+  },
+  "RecoveryLeft": {
+    "One": "Recovery codes left"
+  },
+  "RecoverySaved": {
+    "One": "I have saved them"
+  },
+  "CopyCodes": {
+    "One": "Copy"
+  },
+  "SignedInDevices": {
+    "One": "Signed-in devices"
+  },
+  "ThisDevice": {
+    "One": "This device"
+  },
+  "SignOut": {
+    "One": "Sign out"
+  },
+  "SignOutOthers": {
+    "One": "Sign out all others"
+  },
+  "SignedInAt": {
+    "One": "Signed in"
+  },
+  "ExpiresAt": {
+    "One": "Expires"
+  },
+  "Client": {
+    "One": "Client"
+  },
+  "ClientWebAdmin": {
+    "One": "Web console"
+  },
+  "ClientWebClient": {
+    "One": "Web client"
+  },
+  "ClientApp": {
+    "One": "RustDesk app"
+  },
+  "UnknownClient": {
+    "One": "Unknown"
   }
 }

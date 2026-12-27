@@ -4,12 +4,21 @@ import request from '@/webclient/utils/request'
 // native RustDesk client and the legacy webclient's own login page use.
 // Any enabled account can sign in here, not just admins.
 export function login (username, password) {
+  return postLogin({ username, password })
+}
+
+// loginTfa answers the code prompt: the server sent `secret` instead of a
+// token, and the password is not sent again.
+export function loginTfa (username, secret, tfaCode) {
+  return postLogin({ username, secret, tfaCode, type: 'email_code' })
+}
+
+function postLogin (fields) {
   return request({
     url: '/login',
     method: 'post',
     data: {
-      username,
-      password,
+      ...fields,
       deviceInfo: { name: navigator.userAgent, os: 'web', type: 'webclient' },
       id: '',
       uuid: '',

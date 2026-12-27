@@ -97,6 +97,12 @@ export const asyncRoutes = [
         meta: { title: 'LoginLog', icon: 'List' /*keepAlive: true*/ },
         component: () => import('@/views/my/login_log/index.vue'),
       },
+      {
+        path: 'security',
+        name: 'MySecurity',
+        meta: { title: 'Security', icon: 'Lock' /*keepAlive: true*/ },
+        component: () => import('@/views/my/security/index.vue'),
+      },
     ],
   },
   {

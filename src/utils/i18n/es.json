@@ -576,5 +576,86 @@
   },
   "PrivateKeyHiddenTip": {
     "One": "Se guarda en el servidor y nunca se muestra aquí. Las copias de seguridad del servidor la incluyen."
+  },
+  "TwoFactor": {
+    "One": "Inicio de sesión en dos pasos"
+  },
+  "TwoFactorOn": {
+    "One": "Activado"
+  },
+  "TwoFactorOff": {
+    "One": "Desactivado"
+  },
+  "TwoFactorSetUp": {
+    "One": "Configurar"
+  },
+  "TwoFactorTurnOff": {
+    "One": "Desactivar"
+  },
+  "TwoFactorScope": {
+    "One": "Se aplica al inicio con contraseña aquí, en el cliente web y en las apps RustDesk. El inicio único usa las comprobaciones de su proveedor."
+  },
+  "TwoFactorScan": {
+    "One": "Escanee con una app de autenticación e introduzca el código de 6 dígitos."
+  },
+  "TwoFactorManualKey": {
+    "One": "O escriba esta clave en la app"
+  },
+  "TwoFactorCode": {
+    "One": "Código"
+  },
+  "TwoFactorCodeHint": {
+    "One": "Introduzca el código de su app de autenticación o un código de recuperación."
+  },
+  "TwoFactorVerify": {
+    "One": "Verificar"
+  },
+  "Back": {
+    "One": "Atrás"
+  },
+  "RecoveryCodesTip": {
+    "One": "Guarde estos códigos de recuperación. Cada uno sirve una vez si pierde su autenticador. No se vuelven a mostrar."
+  },
+  "RecoveryLeft": {
+    "One": "Códigos de recuperación restantes"
+  },
+  "RecoverySaved": {
+    "One": "Ya los guardé"
+  },
+  "CopyCodes": {
+    "One": "Copiar"
+  },
+  "SignedInDevices": {
+    "One": "Dispositivos con sesión"
+  },
+  "ThisDevice": {
+    "One": "Este dispositivo"
+  },
+  "SignOut": {
+    "One": "Cerrar sesión"
+  },
+  "SignOutOthers": {
+    "One": "Cerrar todas las demás"
+  },
+  "SignedInAt": {
+    "One": "Inicio"
+  },
+  "ExpiresAt": {
+    "One": "Caduca"
+  },
+  "Client": {
+    "One": "Cliente"
+  },
+  "ClientWebAdmin": {
+    "One": "Consola web"
+  },
+  "ClientWebClient": {
+    "One": "Cliente web"
+  },
+  "ClientApp": {
+    "One": "App RustDesk"
+  },
+  "UnknownClient": {
+    "One": "Desconocido"
   }
 }

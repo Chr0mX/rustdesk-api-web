@@ -592,5 +592,86 @@
   },
   "PrivateKeyHiddenTip": {
     "One": "僅保存在伺服器上，此處從不顯示。伺服器備份中包含它。"
+  },
+  "TwoFactor": {
+    "One": "兩步驟驗證"
+  },
+  "TwoFactorOn": {
+    "One": "已開啟"
+  },
+  "TwoFactorOff": {
+    "One": "已關閉"
+  },
+  "TwoFactorSetUp": {
+    "One": "設定"
+  },
+  "TwoFactorTurnOff": {
+    "One": "關閉"
+  },
+  "TwoFactorScope": {
+    "One": "適用於此處、網頁用戶端和 RustDesk 應用程式的密碼登入。單一登入使用您供應商的驗證。"
+  },
+  "TwoFactorScan": {
+    "One": "用驗證器應用程式掃描，然後輸入顯示的 6 位代碼。"
+  },
+  "TwoFactorManualKey": {
+    "One": "或在應用程式中輸入此金鑰"
+  },
+  "TwoFactorCode": {
+    "One": "驗證碼"
+  },
+  "TwoFactorCodeHint": {
+    "One": "輸入驗證器應用程式中的代碼，或一組復原代碼。"
+  },
+  "TwoFactorVerify": {
+    "One": "驗證"
+  },
+  "Back": {
+    "One": "返回"
+  },
+  "RecoveryCodesTip": {
+    "One": "請妥善保存這些復原代碼。遺失驗證器時每組可使用一次。之後不再顯示。"
+  },
+  "RecoveryLeft": {
+    "One": "剩餘復原代碼"
+  },
+  "RecoverySaved": {
+    "One": "我已保存"
+  },
+  "CopyCodes": {
+    "One": "複製"
+  },
+  "SignedInDevices": {
+    "One": "已登入裝置"
+  },
+  "ThisDevice": {
+    "One": "本裝置"
+  },
+  "SignOut": {
+    "One": "登出"
+  },
+  "SignOutOthers": {
+    "One": "登出其他所有裝置"
+  },
+  "SignedInAt": {
+    "One": "登入時間"
+  },
+  "ExpiresAt": {
+    "One": "到期時間"
+  },
+  "Client": {
+    "One": "用戶端"
+  },
+  "ClientWebAdmin": {
+    "One": "網頁主控台"
+  },
+  "ClientWebClient": {
+    "One": "網頁用戶端"
+  },
+  "ClientApp": {
+    "One": "RustDesk 應用程式"
+  },
+  "UnknownClient": {
+    "One": "未知"
   }
 }

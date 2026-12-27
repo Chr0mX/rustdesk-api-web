@@ -1,5 +1,5 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
-import { current, login, logout as logoutApi } from '@/api/user'
+import { current, login, logout as logoutApi, loginTfa } from '@/api/user'
 import { setToken, removeToken, setCode, removeCode } from '@/utils/auth'
 import { useRouteStore } from '@/store/router'
 import { useAppStore } from '@/store/app'
@@ -71,15 +71,25 @@ export const useUserStore = defineStore({
 
     async login (form) {
       const res = await login(form).catch(e => e)
-      console.log('login', res)
-      if (!res.code) {
-        useAppStore().loadConfig()
-        const userData = res.data
-        this.saveUserData(userData)
-        return userData
-      } else {
+            if (res.code) {
         return Promise.reject(res)
       }
+      // Password accepted, but a code is still needed: there is no session yet.
+      if (res.data.tfa_required) {
+        return res.data
+      }
+      useAppStore().loadConfig()
+      this.saveUserData(res.data)
+      return res.data
+    },
+    async loginTfa (form) {
+      const res = await loginTfa(form).catch(e => e)
+      if (res.code) {
+        return Promise.reject(res)
+      }
+      useAppStore().loadConfig()
+      this.saveUserData(res.data)
+      return res.data
     },
     async info () {
       const res = await current().catch(_ => false)

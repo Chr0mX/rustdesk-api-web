@@ -579,5 +579,86 @@
   },
   "PrivateKeyHiddenTip": {
     "One": "Conservée sur le serveur et jamais affichée ici. Les sauvegardes du serveur la contiennent."
+  },
+  "TwoFactor": {
+    "One": "Connexion à deux facteurs"
+  },
+  "TwoFactorOn": {
+    "One": "Activée"
+  },
+  "TwoFactorOff": {
+    "One": "Désactivée"
+  },
+  "TwoFactorSetUp": {
+    "One": "Configurer"
+  },
+  "TwoFactorTurnOff": {
+    "One": "Désactiver"
+  },
+  "TwoFactorScope": {
+    "One": "S’applique à la connexion par mot de passe ici, dans le client web et dans les applications RustDesk. La connexion unique utilise les contrôles de votre fournisseur."
+  },
+  "TwoFactorScan": {
+    "One": "Scannez avec une application d’authentification puis saisissez le code à 6 chiffres."
+  },
+  "TwoFactorManualKey": {
+    "One": "Ou saisissez cette clé dans l’application"
+  },
+  "TwoFactorCode": {
+    "One": "Code"
+  },
+  "TwoFactorCodeHint": {
+    "One": "Saisissez le code de votre application d’authentification ou un code de secours."
+  },
+  "TwoFactorVerify": {
+    "One": "Vérifier"
+  },
+  "Back": {
+    "One": "Retour"
+  },
+  "RecoveryCodesTip": {
+    "One": "Conservez ces codes de secours. Chacun sert une fois si vous perdez votre authentificateur. Ils ne seront plus affichés."
+  },
+  "RecoveryLeft": {
+    "One": "Codes de secours restants"
+  },
+  "RecoverySaved": {
+    "One": "Je les ai enregistrés"
+  },
+  "CopyCodes": {
+    "One": "Copier"
+  },
+  "SignedInDevices": {
+    "One": "Appareils connectés"
+  },
+  "ThisDevice": {
+    "One": "Cet appareil"
+  },
+  "SignOut": {
+    "One": "Déconnecter"
+  },
+  "SignOutOthers": {
+    "One": "Déconnecter tous les autres"
+  },
+  "SignedInAt": {
+    "One": "Connecté le"
+  },
+  "ExpiresAt": {
+    "One": "Expire le"
+  },
+  "Client": {
+    "One": "Client"
+  },
+  "ClientWebAdmin": {
+    "One": "Console web"
+  },
+  "ClientWebClient": {
+    "One": "Client web"
+  },
+  "ClientApp": {
+    "One": "Application RustDesk"
+  },
+  "UnknownClient": {
+    "One": "Inconnu"
   }
 }

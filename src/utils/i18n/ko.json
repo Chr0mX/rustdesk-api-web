@@ -562,5 +562,86 @@
   },
   "PrivateKeyHiddenTip": {
     "One": "서버에만 보관되며 여기에는 표시되지 않습니다. 서버 백업에 포함됩니다."
+  },
+  "TwoFactor": {
+    "One": "2단계 로그인"
+  },
+  "TwoFactorOn": {
+    "One": "켜짐"
+  },
+  "TwoFactorOff": {
+    "One": "꺼짐"
+  },
+  "TwoFactorSetUp": {
+    "One": "설정"
+  },
+  "TwoFactorTurnOff": {
+    "One": "끄기"
+  },
+  "TwoFactorScope": {
+    "One": "여기, 웹 클라이언트, RustDesk 앱의 비밀번호 로그인에 적용됩니다. SSO는 제공업체의 확인을 사용합니다."
+  },
+  "TwoFactorScan": {
+    "One": "인증 앱으로 스캔한 다음 표시되는 6자리 코드를 입력하세요."
+  },
+  "TwoFactorManualKey": {
+    "One": "또는 앱에 이 키를 입력하세요"
+  },
+  "TwoFactorCode": {
+    "One": "코드"
+  },
+  "TwoFactorCodeHint": {
+    "One": "인증 앱의 코드 또는 복구 코드를 입력하세요."
+  },
+  "TwoFactorVerify": {
+    "One": "확인"
+  },
+  "Back": {
+    "One": "뒤로"
+  },
+  "RecoveryCodesTip": {
+    "One": "복구 코드를 안전한 곳에 보관하세요. 인증기를 잃으면 각 코드를 한 번 사용할 수 있습니다. 다시 표시되지 않습니다."
+  },
+  "RecoveryLeft": {
+    "One": "남은 복구 코드"
+  },
+  "RecoverySaved": {
+    "One": "저장했습니다"
+  },
+  "CopyCodes": {
+    "One": "복사"
+  },
+  "SignedInDevices": {
+    "One": "로그인된 기기"
+  },
+  "ThisDevice": {
+    "One": "이 기기"
+  },
+  "SignOut": {
+    "One": "로그아웃"
+  },
+  "SignOutOthers": {
+    "One": "다른 모든 기기 로그아웃"
+  },
+  "SignedInAt": {
+    "One": "로그인"
+  },
+  "ExpiresAt": {
+    "One": "만료"
+  },
+  "Client": {
+    "One": "클라이언트"
+  },
+  "ClientWebAdmin": {
+    "One": "웹 콘솔"
+  },
+  "ClientWebClient": {
+    "One": "웹 클라이언트"
+  },
+  "ClientApp": {
+    "One": "RustDesk 앱"
+  },
+  "UnknownClient": {
+    "One": "알 수 없음"
   }
 }
